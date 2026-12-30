@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peachy Pop | Lifestyle & Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4f2;
+      --paper: #ffffff;
+      --blush: #f7e7df;
+      --sage: #e6efe8;
+      --espresso: #5b3c33;
+      --accent: #c9644f;
+      --ink: #282c3f;
+      --muted: #696b79;
+      --line: #eaecf1;
+      --leaf: #5f8d6e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Assistant", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Strip */
+    .promo-bar {
+      background: var(--espresso);
+      color: #fff6f1;
+      text-align: center;
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    /* Myntra-style Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      box-shadow: 0 4px 12px rgba(40, 44, 63, 0.06);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--espresso);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .peach-mark { width: 32px; height: 32px; }
+    .brand-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--espresso);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      background: none;
+      border: none;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 12px 0;
+      border-bottom: 3px solid transparent;
+    }
+    .nav-link.active, .nav-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .header-search {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 460px;
+      margin-left: auto;
+    }
+    .header-search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border-radius: 4px;
+      border: 1px solid #e2e4ea;
+      background: #f5f5f6;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search:focus {
+      background: #fff;
+      border-color: var(--espresso);
+    }
+    .bag-btn {
+      background: var(--espresso);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .bag-btn:hover { background: var(--accent); }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1320px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+    .hero-card {
+      background: linear-gradient(110deg, #f8e9e1 0%, #fffdfb 55%, #e8f0ea 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero h1 {
+      margin: 4px 0 6px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      color: var(--espresso);
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .hero-actions { display: flex; gap: 10px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: #fff;
+      color: var(--espresso);
+      border: 1px solid #d4d5d9;
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Myntra Filter Strip + Sidebar Layout */
+    .shop-shell {
+      max-width: 1320px;
+      margin: 18px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .filter-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px;
+      position: sticky;
+      top: 76px;
+    }
+    .filter-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .cats {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 4px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .cat-pill:hover { background: #f5f5f6; }
+    .cat-pill.active {
+      background: #fdf0ec;
+      color: var(--accent);
+      border-color: #f3d2c9;
+      font-weight: 700;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .card:hover {
+      box-shadow: 0 8px 20px rgba(40, 44, 63, 0.09);
+      transform: translateY(-2px);
+    }
+    .img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--blush);
+      overflow: hidden;
+    }
+    .img-wrap.sage { background: var(--sage); }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wm {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 0.66rem;
+      color: #fff;
+      background: rgba(40, 44, 63, 0.55);
+      padding: 3px 7px;
+      border-radius: 2px;
+    }
+    .body {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--espresso);
+    }
+    .title {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: -4px;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .price { font-weight: 800; color: var(--ink); font-size: 0.96rem; }
+    .badge-low {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #fdf0ec;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+    .badge-out {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f0f1f4;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    /* Round Variant Thumbnail + Name Pills */
+    .variants { display: flex; flex-wrap: wrap; gap: 6px; }
+    .v-pill {
+      border: 1px solid #d4d5d9;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 2px 8px 2px 3px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .v-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(40, 44, 63, 0.16);
+      flex-shrink: 0;
+    }
+    .v-thumb-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--espresso);
+      font-size: 0.64rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .v-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .v-pill.active .v-thumb { border-color: #fff; }
+    .v-pill:disabled { opacity: 0.42; text-decoration: line-through; cursor: not-allowed; }
+
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      border: 1px solid var(--espresso);
+      background: #fff;
+      color: var(--espresso);
+      padding: 9px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .add-btn:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .add-btn:disabled { border-color: #ddd; color: #999; cursor: not-allowed; }
+
+    .card-stepper {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--espresso);
+      color: #fff;
+      border-radius: 4px;
+      padding: 3px;
+    }
+    .step-btn {
+      width: 30px;
+      height: 28px;
+      border: none;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-label { font-size: 0.8rem; font-weight: 700; }
+
+
+    /* Product Detail View (Myntra-style) */
+    .pdp-wrap {
+      max-width: 1120px;
+      margin: 24px auto 72px;
+      padding: 0 24px;
+    }
+    .pdp-back {
+      background: #fff;
+      border: 1px solid #d4d5d9;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--espresso);
+      cursor: pointer;
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pdp-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .pdp-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--blush);
+    }
+    .pdp-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pdp-brand {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+    }
+    .pdp-title {
+      margin: 6px 0 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .pdp-price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pdp-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .pdp-section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pdp-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pdp-v-pill {
+      border: 1px solid #d4d5d9;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 14px 5px 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pdp-v-pill .v-thumb, .pdp-v-pill .v-thumb-dot {
+      width: 28px;
+      height: 28px;
+    }
+    .pdp-v-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .pdp-v-pill.active .v-thumb { border-color: #fff; }
+    .pdp-v-pill:disabled { opacity: 0.42; text-decoration: line-through; cursor: not-allowed; }
+    .pdp-cta-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .pdp-add-btn {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 14px 20px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .pdp-add-btn:disabled { background: #d5d6dc; color: #767885; cursor: not-allowed; }
+    .pdp-stepper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--espresso);
+      color: #fff;
+      border-radius: 4px;
+      padding: 6px;
+    }
+    .pdp-stepper .step-btn {
+      width: 44px;
+      height: 40px;
+      font-size: 1.15rem;
+    }
+    .pdp-meta-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .card { cursor: pointer; }
+    .card-footer-hint {
+      margin-top: auto;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* About */
+    .about-wrap { max-width: 960px; margin: 32px auto 72px; padding: 0 24px; }
+    .about-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 32px;
+      display: grid;
+      gap: 18px;
+    }
+    .about-card h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; color: var(--espresso); }
+    .about-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Drawer */
+    .drawer-bg { position: fixed; inset: 0; background: rgba(40, 44, 63, 0.45); display: none; z-index: 50; }
+    .drawer-bg.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(390px, 94vw);
+      height: 100%;
+      background: var(--paper);
+      z-index: 60;
+      transition: right 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .drawer.open { right: 0; }
+    .shipping-meter { background: #f9f6f4; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; font-size: 0.82rem; margin-top: 10px; }
+    .meter-track { height: 5px; background: #e2e4ea; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .meter-fill { height: 100%; background: var(--leaf); }
+    .bag-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+    .bag-item { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 10px; font-size: 0.88rem; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 24px; height: 24px; border: 1px solid #d4d5d9; background: #fff; font-weight: 700; cursor: pointer; }
+    .remove-btn { background: none; border: none; color: var(--muted); font-size: 0.75rem; text-decoration: underline; cursor: pointer; padding: 0; }
+    .wa-btn { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 4px; padding: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--muted); }
+
+
+    @media (max-width: 900px) {
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: clip;
+        background: var(--bg);
+      }
+      .promo-bar {
+        display: block;
+        width: 100%;
+        padding: 6px 10px;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100vw;
+      }
+      .nav-inner {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 12px;
+        gap: 8px;
+        justify-content: space-between;
+      }
+      .brand-name { font-size: 1.2rem; }
+      .peach-mark { width: 24px; height: 24px; }
+      .nav-links { gap: 10px; }
+      .nav-link { font-size: 0.72rem; padding: 8px 0; }
+      .header-search { display: none; }
+      .bag-btn { padding: 7px 10px; font-size: 0.72rem; }
+
+      .hero {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px 0 0;
+        padding: 0 12px;
+      }
+      .hero-card { padding: 14px 16px; gap: 10px; }
+      .hero h1 { font-size: 1.38rem; margin: 0 0 2px; }
+      .hero p { font-size: 0.8rem; }
+      .btn-primary, .btn-ghost { padding: 7px 12px; font-size: 0.72rem; }
+
+      .shop-shell {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        margin: 10px 0 48px;
+        padding: 0 12px;
+        gap: 10px;
+      }
+      .filter-panel {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        padding: 10px 12px;
+      }
+      .cats {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+        scrollbar-width: none;
+      }
+      .cats::-webkit-scrollbar { display: none; }
+      .cat-pill { white-space: nowrap; padding: 6px 10px; font-size: 0.78rem; }
+
+      .grid {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .img-wrap { aspect-ratio: 1 / 1; }
+      .wm { font-size: 0.56rem; padding: 2px 5px; }
+      .body { padding: 8px 9px 10px; gap: 4px; }
+      .brand-tag { font-size: 0.66rem; }
+      .title {
+        font-size: 0.78rem;
+        margin-top: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .price { font-size: 0.86rem; }
+      .card-footer-hint { font-size: 0.68rem; }
+
+      .pdp-wrap { margin: 14px 0 64px; padding: 0 12px; }
+      .pdp-card { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+      .pdp-img-wrap { aspect-ratio: 1 / 1; }
+      .pdp-title { font-size: 1.5rem; }
+    }
+  
+    .shop-shell > *, .grid > *, .card, .body, .meta, .title { min-width: 0; }
+    @media (max-width: 900px) {
+      .shop-shell {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 12px !important;
+        gap: 10px !important;
+      }
+      .filter-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 10px !important;
+      }
+      .card {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .img-wrap {
+        width: 100% !important;
+        aspect-ratio: 1 / 1 !important;
+      }
+      .img-wrap img {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="promo-bar">Complimentary Shipping on Orders Above <strong>₹500</strong> &middot; @peachypop_lifestyle</div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand-lockup" data-nav="home">
+        <svg class="peach-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 13C24 8.5 27.5 6 31.5 6C30.5 10.5 27.8 13 24 13Z" fill="#8fa996" stroke="#5b3c33" stroke-width="2"/>
+          <path d="M24 14C15.5 14 10 20 10 28.5C10 37.2 16.8 42 24 42C31.2 42 38 37.2 38 28.5C38 20 32.5 14 24 14Z" fill="#f7dfd4" stroke="#5b3c33" stroke-width="2.2"/>
+        </svg>
+        <span class="brand-name">Peachy Pop</span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-link active" data-nav="home">Home</button>
+        <button class="nav-link" data-nav="shop">Shop</button>
+        <button class="nav-link" data-nav="about">About</button>
+      </nav>
+      <div class="header-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input class="search" id="searchInput" type="search" placeholder="Search for scrunchies, claw clips, shades..." />
+      </div>
+      <button class="bag-btn" id="openBagBtn">Bag (0)</button>
+    </div>
+  </header>
+
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>Everyday Hair &amp; Accessory Edits</h1>
+          <p>Curated scrunchies, claw clips, and earrings with round shade swatches &amp; direct WhatsApp ordering.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" id="heroShopBtn">Shop Collection</button>
+          <button class="btn-ghost" data-nav="about">Our Story</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-shell" id="catalogSection">
+      <aside class="filter-panel">
+        <div class="filter-title">Categories</div>
+        <div class="cats" id="catBar"></div>
+      </aside>
+      <main class="grid" id="grid"><div class="empty">Curating catalog...</div></main>
+    </div>
+  </section>
+
+
+  <!-- PRODUCT DETAIL VIEW (Myntra-style) -->
+  <section class="view" id="view-product">
+    <div class="pdp-wrap">
+      <button class="pdp-back" id="pdpBackBtn">&larr; Back to Collection</button>
+      <div class="pdp-card" id="pdpCard"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-about">
+    <div class="about-wrap">
+      <div class="about-card">
+        <h2>About Peachy Pop</h2>
+        <p>Everyday hair and fashion accessories curated for comfort, finish, and effortless styling. Free shipping above ₹500 across India.</p>
+        <div><button class="btn-primary" data-nav="shop">Back to Shop</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Peachy Pop &middot; Lifestyle &amp; Accessories &middot; @peachypop_lifestyle</footer>
+
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="bagDrawer" aria-label="Order Bag">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;font-size:1.25rem;color:var(--espresso);">Shopping Bag</h3>
+      <button id="closeBagBtn" style="border:none;background:none;font-size:1.5rem;cursor:pointer;">&times;</button>
+    </div>
+    <div class="shipping-meter">
+      <div id="shippingText">Add ₹500 for complimentary shipping</div>
+      <div class="meter-track"><div class="meter-fill" id="shippingFill" style="width:0%"></div></div>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div style="border-top:1px solid var(--line);padding-top:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--muted);margin-bottom:6px;">
+        <span>Shipping</span><span id="shippingFee">₹50</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.06rem;margin-bottom:12px;">
+        <span>Total</span><span id="bagTotal">₹0</span>
+      </div>
+      <button class="wa-btn" id="whatsappCheckoutBtn">Checkout on WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw0Dp3wcfSwjDARf0ccV4hDTgYK94HqmMACPSU72wuCpVODWe0s3e7NJBWUMy2wj4LI/exec';
+    const WHATSAPP_NUMBER = '919370236177';
+    const FREE_SHIPPING_THRESHOLD = 500;
+    const STANDARD_SHIPPING_FEE = 50;
+    const LOW_STOCK_CUTOFF = 3;
+
+    let products = [];
+    let activeCat = 'All';
+    const selectedVariant = new Map();
+    const bag = new Map();
+
+    const grid = document.getElementById('grid');
+    const catBar = document.getElementById('catBar');
+    const searchInput = document.getElementById('searchInput');
+
+    let activeProductSku = null;
+    function setView(viewName, sku = null) {
+      const isAbout = viewName === 'about';
+      const isProduct = viewName === 'product';
+      document.getElementById('view-home').classList.toggle('active', !isAbout && !isProduct);
+      document.getElementById('view-product').classList.toggle('active', isProduct);
+      document.getElementById('view-about').classList.toggle('active', isAbout);
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === (isAbout ? 'about' : (viewName === 'shop' ? 'shop' : 'home')));
+      });
+      if (isProduct && sku) {
+        activeProductSku = sku;
+        renderProductDetail();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (viewName === 'shop') {
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => setView(el.dataset.nav)));
+    document.getElementById('heroShopBtn').addEventListener('click', () => setView('shop'));
+
+    function loadCatalogJsonp() {
+      return new Promise((resolve, reject) => {
+        const cbName = '__peachyStorefrontCb_' + Date.now();
+        const timer = setTimeout(() => { cleanup(); reject(new Error('Request timed out')); }, 8000);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          const s = document.getElementById(cbName);
+          if (s && s.parentNode) s.parentNode.removeChild(s);
+        }
+        window[cbName] = (data) => { cleanup(); resolve(data); };
+        const script = document.createElement('script');
+        script.id = cbName;
+        script.src = `${SCRIPT_URL}?action=storefront&callback=${cbName}&_ts=${Date.now()}`;
+        script.onerror = () => { cleanup(); reject(new Error('Script load failed')); };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadCatalog() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=storefront&_ts=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        applyCatalogData(await res.json());
+      } catch (err) {
+        clearTimeout(timer);
+        try {
+          applyCatalogData(await loadCatalogJsonp());
+        } catch (jsonpErr) {
+          grid.innerHTML = `<div class="empty">Unable to load catalog from Google Sheets (check Apps Script deployment access = Anyone, or browser storage/network restrictions).<br><div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn-ghost" onclick="loadCatalog()">Retry</button><button class="btn-primary" onclick="loadSampleCatalog()">Preview Sample Items</button></div></div>`;
+        }
+      }
+    }
+
+    function loadSampleCatalog() {
+      const blushSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f7dfd4"/><circle cx="200" cy="220" r="95" fill="none" stroke="#c98e82" stroke-width="26"/><text x="200" y="395" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#5b3c33">Blush Silk</text></svg>`
+      );
+      const sageSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#e4ede5"/><circle cx="200" cy="220" r="95" fill="none" stroke="#7f9b86" stroke-width="26"/><text x="200" y="395" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#3a4d3f">Sage Mint</text></svg>`
+      );
+      applyCatalogData({
+        ok: true,
+        products: [
+          {
+            sku: 'PP-001',
+            name: 'Satin Silk Scrunchie',
+            category: 'Scrunchies',
+            price: 79,
+            stock: 10,
+            image: blushSvg,
+            variants: [
+              { label: 'Blush Silk', stock: 8, price: 79, image: blushSvg },
+              { label: 'Sage Mint', stock: 2, price: 79, image: sageSvg }
+            ]
+          },
+          {
+            sku: 'PP-002',
+            name: 'Pastel Enamel Snap Clip',
+            category: 'Clips',
+            price: 99,
+            stock: 6,
+            image: sageSvg,
+            variants: []
+          }
+        ]
+      });
+    }
+
+    function applyCatalogData(data) {
+      if (!data || data.ok === false) {
+        grid.innerHTML = '<div class="empty">Unable to load collection right now.</div>';
+        return;
+      }
+      products = Array.isArray(data.products) ? data.products : [];
+      products.forEach(p => {
+        if (Array.isArray(p.variants) && p.variants.length) {
+          const firstInStock = p.variants.find(v => Number(v.stock) > 0) || p.variants[0];
+          selectedVariant.set(p.sku, firstInStock.label);
+        }
+      });
+      renderCategories();
+      renderGrid();
+    }
+
+    function normalizeCat(c) {
+      const raw = String(c || 'General').trim();
+      const lower = raw.toLowerCase();
+      if (lower === 'claw clip' || lower === 'claw clips') return 'Claw Clips';
+      if (lower === 'clips') return 'Clips';
+      if (lower === 'scrunchies') return 'Scrunchies';
+      if (lower === 'earrings') return 'Earrings';
+      if (lower === 'jewellery' || lower === 'jewelry') return 'Jewellery';
+      return raw;
+    }
+
+    function renderCategories() {
+      const cats = ['All', ...new Set(products.map(p => normalizeCat(p.category)))];
+      catBar.innerHTML = cats.map(c =>
+        `<button class="cat-pill ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`
+      ).join('');
+      catBar.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => { activeCat = btn.dataset.cat; renderCategories(); renderGrid(); };
+      });
+    }
+
+    function getActiveOption(p) {
+      if (!Array.isArray(p.variants) || !p.variants.length) {
+        return { label: '', price: Number(p.price || 0), stock: Number(p.stock || 0), image: p.image || '' };
+      }
+      const chosenLabel = selectedVariant.get(p.sku);
+      const v = p.variants.find(x => x.label === chosenLabel) || p.variants[0];
+      return {
+        label: v.label,
+        price: (v.price !== null && v.price !== undefined && v.price !== '') ? Number(v.price) : Number(p.price || 0),
+        stock: Number(v.stock || 0),
+        image: v.image || p.image || ''
+      };
+    }
+
+
+    function renderProductDetail() {
+      const pdpCard = document.getElementById('pdpCard');
+      if (!pdpCard) return;
+      const p = products.find(x => x.sku === activeProductSku);
+      if (!p) {
+        pdpCard.innerHTML = '<div class="empty">Product not found.</div>';
+        return;
+      }
+      const opt = getActiveOption(p);
+      let statusBadge = '';
+      if (opt.stock <= 0) statusBadge = '<span class="badge-out">Sold out</span>';
+      else if (opt.stock <= LOW_STOCK_CUTOFF) statusBadge = '<span class="badge-low">Few left</span>';
+
+      const variantSection = (p.variants || []).length
+        ? `<div>
+            <div class="pdp-section-label">Select Shade / Variant</div>
+            <div class="pdp-variants">${p.variants.map(v => {
+              const thumbHtml = v.image
+                ? `<img class="v-thumb" src="${v.image}" alt="${v.label}" />`
+                : `<span class="v-thumb-dot">${String(v.label || '?').charAt(0).toUpperCase()}</span>`;
+              return `<button class="pdp-v-pill ${v.label === opt.label ? 'active' : ''}" data-pdp-sku="${p.sku}" data-pdp-label="${v.label}" ${Number(v.stock) <= 0 ? 'disabled' : ''}>${thumbHtml}<span>${v.label}</span></button>`;
+            }).join('')}</div>
+          </div>`
+        : '';
+
+      const key = opt.label ? `${p.sku}::${opt.label}` : p.sku;
+      const inBag = bag.get(key);
+      let ctaHtml = '';
+      if (opt.stock <= 0) {
+        ctaHtml = '<button class="pdp-add-btn" disabled>Out of Stock</button>';
+      } else if (inBag && inBag.qty > 0) {
+        ctaHtml = `<div class="pdp-stepper">
+          <button class="step-btn" data-pdp-step="${key}" data-delta="-1">−</button>
+          <span class="step-label">${inBag.qty} in Bag</span>
+          <button class="step-btn" data-pdp-step="${key}" data-delta="1" ${inBag.qty >= opt.stock ? 'disabled' : ''}>+</button>
+        </div>`;
+      } else {
+        ctaHtml = `<button class="pdp-add-btn" data-pdp-add="${p.sku}">Add to Bag</button>`;
+      }
+
+      const displayImg = opt.image || p.image || '';
+      pdpCard.innerHTML = `
+        <div class="pdp-img-wrap">
+          ${displayImg ? `<img src="${displayImg}" alt="${p.name}" />` : ''}
+          <span class="wm">@peachypop_lifestyle</span>
+        </div>
+        <div>
+          <div class="pdp-brand">Peachy Pop &middot; ${normalizeCat(p.category)}</div>
+          <h1 class="pdp-title">${p.name}</h1>
+          <div class="pdp-price-row">
+            <span class="pdp-price">₹${opt.price}</span>
+            ${statusBadge}
+          </div>
+          ${variantSection}
+          <div class="pdp-cta-row">${ctaHtml}</div>
+          <div class="pdp-meta-note">
+            SKU: <strong>${p.sku}</strong>${opt.label ? ` &middot; Selected: <strong>${opt.label}</strong>` : ''}<br />
+            Complimentary shipping on orders above ₹500 &middot; Direct WhatsApp confirmation.
+          </div>
+        </div>
+      `;
+
+      pdpCard.querySelectorAll('.pdp-v-pill').forEach(btn => {
+        btn.onclick = () => {
+          selectedVariant.set(btn.dataset.pdpSku, btn.dataset.pdpLabel);
+          renderProductDetail();
+        };
+      });
+      const addBtn = pdpCard.querySelector('[data-pdp-add]');
+      if (addBtn) addBtn.onclick = () => addToBag(addBtn.dataset.pdpAdd);
+      pdpCard.querySelectorAll('[data-pdp-step]').forEach(btn => {
+        btn.onclick = () => window.updateQty(btn.dataset.pdpStep, Number(btn.dataset.delta));
+      });
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        if (activeCat !== 'All' && normalizeCat(p.category) !== activeCat) return false;
+        if (!q) return true;
+        const vMatch = (p.variants || []).some(v => String(v.label || '').toLowerCase().includes(q));
+        return String(p.name || '').toLowerCase().includes(q) || String(p.sku || '').toLowerCase().includes(q) || vMatch;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No matching pieces found.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map((p, idx) => {
+        const opt = getActiveOption(p);
+        const bgClass = idx % 2 === 1 ? 'sage' : '';
+        let statusBadge = '';
+        if (opt.stock <= 0) statusBadge = '<span class="badge-out">Sold out</span>';
+        else if (opt.stock <= LOW_STOCK_CUTOFF) statusBadge = '<span class="badge-low">Few left</span>';
+
+        const totalStock = (Array.isArray(p.variants) && p.variants.length)
+          ? p.variants.reduce((acc, v) => acc + Number(v.stock || 0), 0)
+          : Number(p.stock || 0);
+        let gridBadge = '';
+        if (totalStock <= 0) gridBadge = '<span class="badge-out">Sold out</span>';
+        else if (totalStock <= LOW_STOCK_CUTOFF) gridBadge = '<span class="badge-low">Few left</span>';
+
+        const variantHint = (Array.isArray(p.variants) && p.variants.length)
+          ? `${p.variants.length} shades &middot; Tap to view`
+          : 'Tap to view';
+
+        return `
+          <article class="card" data-open-sku="${p.sku}">
+            <div class="img-wrap ${bgClass}">
+              ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />` : ''}
+              <span class="wm">@peachypop_lifestyle</span>
+            </div>
+            <div class="body">
+              <div class="brand-tag">Peachy Pop</div>
+              <div class="title">${p.name}</div>
+              <div class="meta">
+                <span class="price">₹${Number(p.price || opt.price || 0)}</span>
+                ${gridBadge}
+              </div>
+              <div class="card-footer-hint">${variantHint}</div>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-sku]').forEach(card => {
+        card.onclick = () => setView('product', card.dataset.openSku);
+      });
+    }
+
+    function addToBag(sku) {
+      const p = products.find(x => x.sku === sku);
+      if (!p) return;
+      const opt = getActiveOption(p);
+      if (opt.stock <= 0) return;
+      const key = opt.label ? `${sku}::${opt.label}` : sku;
+      const cur = bag.get(key) || { sku, name: p.name, label: opt.label, price: opt.price, qty: 0, max: opt.stock };
+      if (cur.qty < opt.stock) cur.qty += 1;
+      bag.set(key, cur);
+      renderBag();
+      renderGrid();
+      if (activeProductSku) renderProductDetail();
+    }
+
+    function renderBag() {
+      let count = 0, subtotal = 0;
+      const itemsHtml = [];
+      bag.forEach((item, key) => {
+        count += item.qty;
+        subtotal += item.qty * item.price;
+        itemsHtml.push(`
+          <div class="bag-item">
+            <div>
+              <strong>${item.name}</strong>${item.label ? ` — ${item.label}` : ''}
+              <div style="color:var(--muted);font-size:0.8rem;">₹${item.price} each</div>
+              <button class="remove-btn" onclick="removeBagItem('${key}')">Remove</button>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('${key}',-1)">−</button>
+              <span style="min-width:18px;text-align:center;font-weight:700;">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty('${key}',1)">+</button>
+            </div>
+          </div>`);
+      });
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE);
+      document.getElementById('shippingText').textContent =
+        subtotal >= FREE_SHIPPING_THRESHOLD ? 'You have unlocked complimentary shipping.' : `Add ₹${remaining} more for complimentary shipping.`;
+      document.getElementById('shippingFill').style.width = pct + '%';
+      document.getElementById('shippingFee').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : `₹${shipping}`;
+      document.getElementById('bagTotal').textContent = `₹${subtotal + shipping}`;
+      document.getElementById('openBagBtn').textContent = `Bag (${count})`;
+      document.getElementById('bagItems').innerHTML = itemsHtml.length ? itemsHtml.join('') : '<div class="empty">Your bag is empty.</div>';
+    }
+
+    window.updateQty = (key, delta) => {
+      const item = bag.get(key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) bag.delete(key);
+      else if (item.qty > item.max) item.qty = item.max;
+      renderBag();
+      renderGrid();
+      if (activeProductSku) renderProductDetail();
+    };
+    window.removeBagItem = (key) => { bag.delete(key); renderBag(); renderGrid(); };
+
+    function fetchNextOrderIdJsonp() {
+      return new Promise((resolve) => {
+        const cbName = '__peachyNextOrderCb_' + Date.now();
+        const timer = setTimeout(() => { cleanup(); resolve(null); }, 4500);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          const s = document.getElementById(cbName);
+          if (s && s.parentNode) s.parentNode.removeChild(s);
+        }
+        window[cbName] = (data) => {
+          cleanup();
+          const n = data && data.next_order_id ? String(data.next_order_id) : null;
+          resolve(n);
+        };
+        const script = document.createElement('script');
+        script.id = cbName;
+        script.src = `${SCRIPT_URL}?action=next_order_id&callback=${cbName}&_ts=${Date.now()}`;
+        script.onerror = () => { cleanup(); resolve(null); };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function getNextOrderId() {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=next_order_id&_ts=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && data.next_order_id) return String(data.next_order_id);
+        }
+      } catch (e) {}
+      const jsonpId = await fetchNextOrderIdJsonp();
+      if (jsonpId) return jsonpId;
+      const cur = Number(localStorage.getItem('peachy_last_order_id') || '0') + 1;
+      return String(cur);
+    }
+
+    document.getElementById('whatsappCheckoutBtn').onclick = async () => {
+      if (!bag.size) return;
+      const btn = document.getElementById('whatsappCheckoutBtn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Logging Order...';
+
+      const orderId = await getNextOrderId();
+      const items = [];
+      const lines = [
+        'Hi Peachy Pop! I would like to order:',
+        `Order ID: ${orderId}`
+      ];
+      let subtotal = 0;
+      bag.forEach(i => {
+        const sub = i.qty * i.price;
+        subtotal += sub;
+        items.push({ sku: i.sku, name: i.name, label: i.label || '', price: i.price, qty: i.qty, subtotal: sub });
+        lines.push(`• ${i.qty}× ${i.name}${i.label ? ' (' + i.label + ')' : ''} — ₹${sub}`);
+      });
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+      const total = subtotal + shipping;
+      lines.push(`Shipping: ${shipping === 0 ? 'FREE' : '₹' + shipping}`);
+      lines.push(`Estimated Total: ₹${total}`);
+
+      // Log order to Google Sheets Orders tab (PENDING_WA, Stock_Deducted = NO)
+      const payload = {
+        action: 'log_order',
+        order_id: orderId,
+        items: items,
+        items_summary: items.map(x => `${x.qty}x ${x.name}${x.label ? ' (' + x.label + ')' : ''} [${x.sku}]`).join('; '),
+        subtotal: subtotal,
+        shipping: shipping,
+        total: total,
+        status: 'PENDING_WA',
+        stock_deducted: 'NO',
+        source: 'storefront_myntra_v10'
+      };
+
+try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        // Still allow WhatsApp handoff so customer isn't blocked
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+
+      try { localStorage.setItem('peachy_last_order_id', String(orderId)); } catch (e) {}
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+      bag.clear();
+      renderBag();
+      renderGrid();
+      if (activeProductSku) renderProductDetail();
+      drawer.classList.remove('open');
+      bg.classList.remove('open');
+      setView('home');
+    };
+
+    const drawer = document.getElementById('bagDrawer');
+    const bg = document.getElementById('drawerBg');
+    document.getElementById('openBagBtn').onclick = () => { drawer.classList.add('open'); bg.classList.add('open'); };
+    document.getElementById('closeBagBtn').onclick = bg.onclick = () => { drawer.classList.remove('open'); bg.classList.remove('open'); };
+    searchInput.oninput = renderGrid;
+
+    document.getElementById('pdpBackBtn').onclick = () => setView('home');
+    renderBag();
+    loadCatalog();
+  </script>
+</body>
+</html>
